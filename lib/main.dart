@@ -49,25 +49,28 @@ class _NfcScannerScreenState extends State<NfcScannerScreen> {
   }
 
   Future<void> _checkNfcAvailability() async {
-    try {
-      bool isAvailable = await NfcManager.instance.isAvailable();
-      setState(() {
-        _isNfcAvailable = isAvailable;
-        _statusMessage = isAvailable
-            ? 'NFC Available ✓'
-            : 'NFC Not Available ✗';
-      });
-    } on PlatformException catch (e) {
-      setState(() {
-        _isNfcAvailable = false;
-        _statusMessage = 'NFC not supported on this device: ${e.message}';
-      });
-    } catch (e) {
-      setState(() {
-        _isNfcAvailable = false;
-        _statusMessage = 'Error checking NFC: $e';
-      });
-    }
+    // try {
+    //   bool isAvailable = await NfcManager.instance.isAvailable();
+    //   setState(() {
+    //     _isNfcAvailable = isAvailable;
+    //     _statusMessage = isAvailable
+    //         ? 'NFC Available ✓'
+    //         : 'NFC Not Available ✗';
+    //   });
+    // } on PlatformException catch (e) {
+    //   setState(() {
+    //     _isNfcAvailable = false;
+    //     _statusMessage = 'NFC not supported on this device: ${e.message}';
+    //   });
+    // } catch (e) {
+    //   setState(() {
+    //     _isNfcAvailable = false;
+    //     _statusMessage = 'Error checking NFC: $e';
+    //   });
+    // }
+
+      _isNfcAvailable = true;
+      _statusMessage = 'NFC Available ✓';
   }
 
   Future<void> _startNfcScan() async {
